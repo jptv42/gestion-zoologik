@@ -25,39 +25,42 @@ endif;
                                 <label for="floatingDateArrive">Date d'arrivée</label>
                             </div>
                             <div class="form-floating mb-3">
-                                <input type="date" class="form-control" id="floatingDateNaissance" placeholder="Date de Naissance" name="date_naissance" value="<?= isset($animal['date_naissance_animal']) ? $animal['date_naissance_animal'] : ''; ?>" required>
+                                <input type="date" class="form-control" id="floatingDateNaissance" placeholder="Date de Naissance" name="date_naissance" value="<?= $animal['date_naissance_animal'] ?? ''; ?>" >
                                 <label for="floatingDateNaissance">Date de Naissance</label>
                             </div>
                             <div class="mb-3 border rounded p-2">
                                 <div class="mb-1">
                                     <span class="form-label">Sexe de l'animal</span>
                                 </div>
+                                <?php $sexe = $animal['sexe_animal'] ?? 'Indéterminé'; ?>
                                 <div class="form-check form-check-inline">
-                                    <input class="form-check-input" type="radio" name="sexe" id="radioM" value="M">
+                                    <input class="form-check-input" type="radio" name="sexe" id="radioM" value="M" <?= $sexe == 'M' ? 'checked' : ''; ?> >
                                     <label class="form-check-label" for="radioM">Mâle</label>
                                 </div>
                                 <div class="form-check form-check-inline">
-                                    <input class="form-check-input" type="radio" name="sexe" id="radioF" value="F">
+                                    <input class="form-check-input" type="radio"  name="sexe" id="radioF" value="F" <?= $sexe == 'F' ? 'checked' : ''; ?>>
                                     <label class="form-check-label" for="radioF">Femelle</label>
                                 </div>
                                 <div class="form-check form-check-inline">
-                                    <input class="form-check-input" type="radio" name="sexe" id="radioIndeter" value="Indéterminé" checked>
+                                    <input class="form-check-input" type="radio" name="sexe" id="radioIndeter" value="Indéterminé" <?= $sexe == 'Indéterminé' ? 'checked' : ''; ?>>
                                     <label class="form-check-label" for="radioIndeter">Indéterminé</label>
                                 </div>
                             </div>
                             <div class="mb-3 border rounded p-2">
                                 <label for="commentaire" class="form-label">Commentaire</label>
-                                <textarea class="form-control" id="commentaire" name="commentaire" rows="3"></textarea>
+                                <textarea class="form-control" id="commentaire" name="commentaire" rows="3"><?= $animal['commentaire_animal'] ?? ''; ?></textarea>
                             </div>
                             <div class="mb-3">
                                 <select class="form-select" name="id_espece">
-                                    <option selected disabled>--- Choisir une espèce ---</option>
+                                    <?php if (!isset($animal['id_espece'])) : ?>
+                                        <option selected disabled>--- Choisir une espèce ---</option>
+                                    <?php endif; ?>
                                     <?php
                                     $stmt = $db->query('SELECT * FROM espece');
                                     $rows_espece = $stmt->fetchAll(PDO::FETCH_ASSOC);
                                     foreach($rows_espece as $espece):
                                         ?>
-                                        <option value="<?= $espece['id_espece']; ?>">
+                                        <option value="<?= $espece['id_espece']; ?>" <?= $espece['id_espece'] == $animal['id_espece'] ? 'selected': '' ?>>
                                             <?= $espece['nom_vulgaire_esp']; ?>
                                         </option>
                                     <?php
@@ -67,13 +70,15 @@ endif;
                             </div>
                             <div class="mb-3">
                                 <select class="form-select" name="id_zone">
-                                    <option selected disabled>--- Choisir une zone ---</option>
+                                    <?php if (!isset($animal['id_zone'])): ?>
+                                        <option selected disabled>--- Choisir une zone ---</option>
+                                    <?php endif; ?>
                                     <?php
                                     $stmt = $db->query('SELECT * FROM zone');
                                     $rows_zone = $stmt->fetchAll(PDO::FETCH_ASSOC);
                                     foreach($rows_zone as $zone):
                                         ?>
-                                        <option value="<?= $zone['id_zone']; ?>">
+                                        <option value="<?= $zone['id_zone']; ?>" <?= $zone['id_zone'] == $animal['id_zone'] ? 'selected': '' ?>>
                                             <?= $zone['libelle_zone']; ?>
                                         </option>
                                     <?php
@@ -85,9 +90,9 @@ endif;
                         <div class="card-footer d-flex justify-content-end">
                             <?php if(isset($animal['id_animal'])) : ?>
                                 <input type="hidden" name="id" value="<?= $animal['id_animal']; ?>">
-                                <button type="submit" name="action" value="update" class="btn btn-primary btn-sm">Modifier la animal</button>
+                                <button type="submit" name="action" value="update" class="btn btn-primary btn-sm">Modifier l'animal</button>
                             <?php else : ?>
-                                <button type="submit" name="action" value="create" class="btn btn-primary btn-sm">Ajouter une animal</button>
+                                <button type="submit" name="action" value="create" class="btn btn-primary btn-sm">Ajouter un animal</button>
                             <?php endif; ?>
                         </div>
                     </div>

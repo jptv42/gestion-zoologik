@@ -45,7 +45,7 @@ require_once("../header.php");
                                     <td><?= $animal['id_animal']; ?></td>
                                     <td><?= $animal['nom_animal']; ?></td>
                                     <td><?= date('d/m/Y', strtotime($animal['date_arrive_animal'])); ?></td>
-                                    <td><?= (new DateTime($animal['date_naissance_animal']))->format('d/m/Y'); ?></td>
+                                    <td><?= !empty($animal['date_naissance_animal']) ? (new DateTime($animal['date_naissance_animal']))->format('d/m/Y') : "-"; ?></td>
                                     <td><?= $animal['sexe_animal']; ?></td>
                                     <td><?= $animal['commentaire_animal']; ?></td>
                                     <td><?= $animal['nom_vulgaire_esp']; ?></td>
