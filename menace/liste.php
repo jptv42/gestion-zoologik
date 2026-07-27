@@ -42,13 +42,13 @@ require_once("../header.php");
                                                 <i class="fa fa-solid fa-pencil"></i>
                                             </button>
                                         </form>
+
                                         <form action="<?= SITE_URL; ?>/menace/result.php" method="POST" class="d-inline" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer cette menace')">
                                             <input type="hidden" name="id" value="<?= $menace['id_menace']; ?>">
                                             <button type="submit" class="btn btn-danger btn-sm me-1" name="action" value="delete">
                                                 <i class="fa fa-solid fa-trash-alt"></i>
                                             </button>
                                         </form>
-
                                     </td>
                                 </tr>
                             <?php
