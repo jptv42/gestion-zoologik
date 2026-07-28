@@ -31,6 +31,8 @@ require_once("../header.php");
                             <tbody>
                             <?php
                             $stmt = $db->query("SELECT * FROM zone");
+//                            $sql .= "INNER JOIN nom_emp,prenom_emp ON zone.id_employe = employe.id_employe ";
+                            $stmt = $db->query($sql);
                             $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
                             foreach($rows as $zone) :
                             ?>
